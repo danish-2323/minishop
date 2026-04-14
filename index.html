@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SchoolMart – Everything Your Child Needs</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <span><i class="fa fa-truck"></i> Free delivery on orders above ₹499</span>
+  <span><i class="fa fa-shield-halved"></i> 30-Day Easy Returns</span>
+  <span><i class="fa fa-headset"></i> 24/7 Support</span>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon"><i class="fa fa-graduation-cap"></i></span>
+      <span class="logo-text">School<span class="logo-accent">Mart</span></span>
+    </a>
+
+    <div class="search-bar">
+      <select class="search-cat" id="searchCat">
+        <option>All</option>
+        <option>School Bags</option>
+        <option>Lunch Bags</option>
+        <option>Water Bottles</option>
+        <option>Lunch Boxes</option>
+        <option>Stationery</option>
+      </select>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search for bags, bottles, stationery..." />
+      <button class="search-btn" id="searchBtn"><i class="fa fa-magnifying-glass"></i></button>
+    </div>
+
+    <nav class="header-actions">
+      <div class="account-dropdown-wrap">
+        <a href="#" class="action-btn" id="accountBtn">
+          <i class="fa fa-user-circle"></i>
+          <span id="accountLabel">Account</span>
+        </a>
+        <div class="account-dropdown" id="accountDropdown">
+          <div id="accountDropdownContent"></div>
+        </div>
+      </div>
+      <a href="#" class="action-btn" id="wishlistBtn">
+        <i class="fa fa-heart"></i>
+        <span>Wishlist <span class="badge" id="wishlistCount">0</span></span>
+      </a>
+      <a href="#" class="action-btn cart-action" id="cartBtn">
+        <i class="fa fa-cart-shopping"></i>
+        <span>Cart <span class="badge" id="cartCount">0</span></span>
+      </a>
+    </nav>
+
+    <button class="hamburger" id="hamburger"><i class="fa fa-bars"></i></button>
+  </div>
+
+  <!-- NAV -->
+  <nav class="main-nav" id="mainNav">
+    <ul>
+      <li><a href="#" class="nav-link active" data-category="all"><i class="fa fa-house"></i> Home</a></li>
+      <li class="dropdown">
+        <a href="#" class="nav-link" data-category="bags"><i class="fa fa-bag-shopping"></i> School Bags <i class="fa fa-chevron-down nav-arrow"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="#" data-filter="school-bag">Backpacks</a></li>
+          <li><a href="#" data-filter="school-bag">Rolling Bags</a></li>
+          <li><a href="#" data-filter="school-bag">Trolley Bags</a></li>
+          <li><a href="#" data-filter="school-bag">Primary School Bags</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#" class="nav-link" data-category="lunch"><i class="fa fa-utensils"></i> Lunch & Food <i class="fa fa-chevron-down nav-arrow"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="#" data-filter="lunch-bag">Lunch Bags</a></li>
+          <li><a href="#" data-filter="lunch-box">Lunch Boxes</a></li>
+          <li><a href="#" data-filter="lunch-box">Tiffin Sets</a></li>
+          <li><a href="#" data-filter="lunch-bag">Insulated Bags</a></li>
+        </ul>
+      </li>
+      <li><a href="#" class="nav-link" data-category="water-bottle"><i class="fa fa-bottle-water"></i> Water Bottles</a></li>
+      <li><a href="#" class="nav-link" data-category="stationery"><i class="fa fa-pen"></i> Stationery</a></li>
+      <li><a href="#" class="nav-link" data-category="deals"><i class="fa fa-fire"></i> Deals</a></li>
+      <li><a href="#" class="nav-link" data-category="new"><i class="fa fa-star"></i> New Arrivals</a></li>
+      <li><a href="#" class="nav-link" id="ordersNavBtn" style="display:none"><i class="fa fa-box"></i> My Orders</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal-overlay auth-overlay" id="authOverlay"></div>
+<div class="auth-modal" id="authModal">
+  <button class="modal-close" id="authModalClose"><i class="fa fa-xmark"></i></button>
+  
+  <!-- Login Tab -->
+  <div class="auth-panel" id="loginPanel">
+    <div class="auth-header">
+      <div class="auth-logo">🎒</div>
+      <h2>Welcome Back!</h2>
+      <p>Sign in to SchoolMart</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+      <button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+    </div>
+    <div class="auth-body" id="loginBody">
+      <div class="auth-field">
+        <label><i class="fa fa-envelope"></i> Email</label>
+        <input type="email" id="loginEmail" placeholder="your@email.com" />
+      </div>
+      <div class="auth-field">
+        <label><i class="fa fa-lock"></i> Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPw" placeholder="Enter password" />
+          <button class="pw-toggle" onclick="togglePw('loginPw',this)"><i class="fa fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="auth-remember">
+        <label><input type="checkbox" id="rememberMe" /> Remember me</label>
+        <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+      </div>
+      <button class="auth-submit" onclick="loginWithEmail()">
+        <i class="fa fa-sign-in-alt"></i> Login
+      </button>
+      <div class="auth-divider"><span>or continue with</span></div>
+      <button class="auth-google" onclick="loginWithGoogle()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+      <div class="auth-switch">Don't have an account? <a href="#" onclick="switchAuthTab('signup')">Sign Up Free</a></div>
+    </div>
+  </div>
+
+  <!-- Signup Tab -->  
+  <div class="auth-panel" id="signupPanel" style="display:none">
+    <div class="auth-header">
+      <div class="auth-logo">🎓</div>
+      <h2>Create Account</h2>
+      <p>Join SchoolMart – It's Free!</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab" onclick="switchAuthTab('login')">Login</button>
+      <button class="auth-tab active" onclick="switchAuthTab('signup')">Sign Up</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-row">
+        <div class="auth-field">
+          <label><i class="fa fa-user"></i> First Name</label>
+          <input type="text" id="signupFirst" placeholder="First name" />
+        </div>
+        <div class="auth-field">
+          <label>&nbsp;</label>
+          <input type="text" id="signupLast" placeholder="Last name" />
+        </div>
+      </div>
+      <div class="auth-field">
+        <label><i class="fa fa-envelope"></i> Email</label>
+        <input type="email" id="signupEmail" placeholder="your@email.com" />
+      </div>
+      <div class="auth-field">
+        <label><i class="fa fa-phone"></i> Phone (optional)</label>
+        <input type="tel" id="signupPhone" placeholder="+91 98765 43210" />
+      </div>
+      <div class="auth-field">
+        <label><i class="fa fa-lock"></i> Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="signupPw" placeholder="Min 6 characters" />
+          <button class="pw-toggle" onclick="togglePw('signupPw',this)"><i class="fa fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label><i class="fa fa-lock"></i> Confirm Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="signupPwConfirm" placeholder="Re-enter password" />
+          <button class="pw-toggle" onclick="togglePw('signupPwConfirm',this)"><i class="fa fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="auth-terms">
+        <label><input type="checkbox" id="agreeTerms" /> I agree to the <a href="#">Terms & Privacy Policy</a></label>
+      </div>
+      <button class="auth-submit" onclick="signupWithEmail()">
+        <i class="fa fa-user-plus"></i> Create Account
+      </button>
+      <div class="auth-divider"><span>or</span></div>
+      <button class="auth-google" onclick="loginWithGoogle()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84z"/></svg>
+        Sign Up with Google
+      </button>
+      <div class="auth-switch">Already have an account? <a href="#" onclick="switchAuthTab('login')">Login</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div class="modal-overlay" id="checkoutOverlay"></div>
+<div class="checkout-modal" id="checkoutModal">
+  <button class="modal-close" id="checkoutClose"><i class="fa fa-xmark"></i></button>
+  <div class="checkout-steps">
+    <div class="step active" id="step1Ind"><span>1</span> Address</div>
+    <div class="step-line"></div>
+    <div class="step" id="step2Ind"><span>2</span> Review</div>
+    <div class="step-line"></div>
+    <div class="step" id="step3Ind"><span>3</span> Payment</div>
+  </div>
+
+  <!-- Step 1: Address -->
+  <div class="checkout-step" id="checkoutStep1">
+    <h3><i class="fa fa-location-dot"></i> Delivery Address</h3>
+    <div id="savedAddresses"></div>
+    <div class="add-address-form" id="addAddressForm">
+      <h4>Add New Address</h4>
+      <div class="form-row">
+        <div class="form-field">
+          <label>Full Name *</label>
+          <input type="text" id="addrName" placeholder="Recipient name" />
+        </div>
+        <div class="form-field">
+          <label>Phone *</label>
+          <input type="tel" id="addrPhone" placeholder="10-digit mobile" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Address Line 1 *</label>
+        <input type="text" id="addrLine1" placeholder="House/Flat No., Street" />
+      </div>
+      <div class="form-field">
+        <label>Address Line 2</label>
+        <input type="text" id="addrLine2" placeholder="Area, Landmark" />
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label>City *</label>
+          <input type="text" id="addrCity" placeholder="City" />
+        </div>
+        <div class="form-field">
+          <label>State *</label>
+          <select id="addrState">
+            <option value="">Select State</option>
+            <option>Andhra Pradesh</option><option>Assam</option><option>Bihar</option>
+            <option>Delhi</option><option>Gujarat</option><option>Karnataka</option>
+            <option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option>
+            <option>Odisha</option><option>Punjab</option><option>Rajasthan</option>
+            <option>Tamil Nadu</option><option>Telangana</option><option>Uttar Pradesh</option>
+            <option>West Bengal</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>PIN Code *</label>
+          <input type="text" id="addrPin" placeholder="6-digit PIN" maxlength="6" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Address Type</label>
+        <div class="addr-type-btns">
+          <button class="addr-type active" data-type="Home"><i class="fa fa-home"></i> Home</button>
+          <button class="addr-type" data-type="Work"><i class="fa fa-briefcase"></i> Work</button>
+          <button class="addr-type" data-type="Other"><i class="fa fa-map-pin"></i> Other</button>
+        </div>
+      </div>
+      <button class="auth-submit" onclick="saveAddress()"><i class="fa fa-save"></i> Save & Continue</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Order Review -->
+  <div class="checkout-step" id="checkoutStep2" style="display:none">
+    <h3><i class="fa fa-list-check"></i> Order Summary</h3>
+    <div class="order-review" id="orderReviewItems"></div>
+    <div class="order-price-breakdown" id="orderPriceBreakdown"></div>
+    <div class="coupon-wrap">
+      <input type="text" id="couponInput" placeholder="Enter coupon code (try SCHOOL10)" />
+      <button onclick="applyCoupon()">Apply</button>
+    </div>
+    <div class="selected-addr-preview" id="selectedAddrPreview"></div>
+    <div class="checkout-nav">
+      <button class="btn-back" onclick="goCheckoutStep(1)"><i class="fa fa-arrow-left"></i> Back</button>
+      <button class="auth-submit" onclick="goCheckoutStep(3)">Proceed to Pay <i class="fa fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Step 3: Payment -->
+  <div class="checkout-step" id="checkoutStep3" style="display:none">
+    <h3><i class="fa fa-credit-card"></i> Payment</h3>
+    <div class="payment-methods">
+      <div class="pay-option selected" data-method="razorpay" onclick="selectPayMethod(this)">
+        <i class="fa fa-bolt"></i>
+        <div>
+          <strong>UPI / Cards / Net Banking</strong>
+          <span>Razorpay – India's #1 Payment Gateway</span>
+        </div>
+        <span class="pay-badge">Recommended</span>
+      </div>
+      <div class="pay-option" data-method="cod" onclick="selectPayMethod(this)">
+        <i class="fa fa-money-bill-wave"></i>
+        <div>
+          <strong>Cash on Delivery</strong>
+          <span>Pay when your order arrives</span>
+        </div>
+      </div>
+    </div>
+    <div class="final-amount-box" id="finalAmountBox"></div>
+    <div class="checkout-nav">
+      <button class="btn-back" onclick="goCheckoutStep(2)"><i class="fa fa-arrow-left"></i> Back</button>
+      <button class="auth-submit pay-btn" id="payNowBtn" onclick="initiatePayment()">
+        <i class="fa fa-lock"></i> Pay Securely
+      </button>
+    </div>
+    <div class="secure-note"><i class="fa fa-shield-halved"></i> 256-bit SSL encrypted. Your data is safe.</div>
+  </div>
+</div>
+
+<!-- ===== ORDERS MODAL ===== -->
+<div class="modal-overlay" id="ordersOverlay"></div>
+<div class="orders-modal" id="ordersModal">
+  <button class="modal-close" id="ordersClose"><i class="fa fa-xmark"></i></button>
+  <h2><i class="fa fa-box"></i> My Orders</h2>
+  <div class="orders-list" id="ordersList"></div>
+</div>
+
+<!-- ===== PROFILE MODAL ===== -->
+<div class="modal-overlay" id="profileOverlay"></div>
+<div class="profile-modal" id="profileModal">
+  <button class="modal-close" id="profileClose"><i class="fa fa-xmark"></i></button>
+  <h2><i class="fa fa-user-circle"></i> My Profile</h2>
+  <div class="profile-content" id="profileContent"></div>
+</div>
+
+<!-- ===== ORDER SUCCESS MODAL ===== -->
+<div class="modal-overlay" id="successOverlay"></div>
+<div class="success-modal" id="successModal">
+  <div class="success-anim">🎉</div>
+  <h2>Order Placed!</h2>
+  <p id="successMsg">Your order has been placed successfully.</p>
+  <div class="order-id-box" id="orderIdBox"></div>
+  <button class="auth-submit" onclick="closeSuccessModal()">Continue Shopping</button>
+  <button class="btn-back" onclick="openOrdersModal()">View My Orders</button>
+</div>
+
+<!-- ===== CART SIDEBAR ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fa fa-cart-shopping"></i> Your Cart</h3>
+    <button class="close-cart" id="closeCart"><i class="fa fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <i class="fa fa-cart-shopping"></i>
+      <p>Your cart is empty!</p>
+      <span>Add some awesome products</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Subtotal</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <div class="cart-savings" id="cartSavings"></div>
+    <button class="checkout-btn" onclick="startCheckout()">Proceed to Checkout <i class="fa fa-arrow-right"></i></button>
+    <button class="continue-btn" id="continueShopping">Continue Shopping</button>
+  </div>
+</aside>
+
+<!-- ===== WISHLIST SIDEBAR ===== -->
+<div class="wishlist-overlay" id="wishlistOverlay"></div>
+<aside class="wishlist-sidebar" id="wishlistSidebar">
+  <div class="cart-header">
+    <h3><i class="fa fa-heart"></i> Wishlist</h3>
+    <button class="close-cart" id="closeWishlist"><i class="fa fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="wishlistItems">
+    <div class="cart-empty">
+      <i class="fa fa-heart"></i>
+      <p>Your wishlist is empty!</p>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== HERO BANNER ===== -->
+<section class="hero" id="heroSection">
+  <div class="hero-slider" id="heroSlider">
+    <div class="hero-slide active" style="background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);">
+      <div class="hero-content">
+        <span class="hero-tag">🎒 Back to School Sale</span>
+        <h1>The Ultimate<br/><span class="hero-highlight">School Essentials</span><br/>Collection</h1>
+        <p>Premium quality bags, bottles & stationery for brilliant students</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="filterProducts('all')">Shop Now <i class="fa fa-arrow-right"></i></button>
+          <button class="btn-secondary" onclick="scrollToDeals()">View Deals</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>50K+</strong><span>Happy Students</span></div>
+          <div><strong>200+</strong><span>Products</span></div>
+          <div><strong>4.8★</strong><span>Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-emoji-grid">
+          <div class="float-item" style="--d:0s">🎒</div>
+          <div class="float-item" style="--d:0.3s">📚</div>
+          <div class="float-item" style="--d:0.6s">🥤</div>
+          <div class="float-item" style="--d:0.9s">✏️</div>
+          <div class="float-item" style="--d:1.2s">🍱</div>
+          <div class="float-item" style="--d:1.5s">🖊️</div>
+          <div class="float-item" style="--d:0.4s">📐</div>
+          <div class="float-item" style="--d:0.7s">🗂️</div>
+          <div class="float-item" style="--d:1.0s">🎨</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" style="background: linear-gradient(135deg, #00695c 0%, #00796b 50%, #009688 100%);">
+      <div class="hero-content">
+        <span class="hero-tag">💧 New Collection</span>
+        <h1>Hydration<br/><span class="hero-highlight">Heroes</span><br/>For School</h1>
+        <p>Insulated, leak-proof, BPA-free water bottles kids love</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="filterProducts('water-bottle')">Explore Bottles <i class="fa fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-emoji-grid">
+          <div class="float-item" style="--d:0s;font-size:4rem">🥤</div>
+          <div class="float-item" style="--d:0.5s;font-size:3rem">💧</div>
+          <div class="float-item" style="--d:1s;font-size:2.5rem">🌊</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" style="background: linear-gradient(135deg, #b71c1c 0%, #c62828 50%, #d32f2f 100%);">
+      <div class="hero-content">
+        <span class="hero-tag">🍱 Lunchtime Sorted</span>
+        <h1>Yummy<br/><span class="hero-highlight">Lunch Solutions</span><br/>All Day Fresh</h1>
+        <p>Leak-proof lunch boxes & insulated bags for freshness on the go</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="filterProducts('lunch-box')">Shop Lunch <i class="fa fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-emoji-grid">
+          <div class="float-item" style="--d:0s;font-size:4rem">🍱</div>
+          <div class="float-item" style="--d:0.4s;font-size:3rem">🥪</div>
+          <div class="float-item" style="--d:0.8s;font-size:2rem">🥗</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots">
+    <span class="dot active" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+  </div>
+  <button class="hero-prev" onclick="changeSlide(-1)"><i class="fa fa-chevron-left"></i></button>
+  <button class="hero-next" onclick="changeSlide(1)"><i class="fa fa-chevron-right"></i></button>
+</section>
+
+<!-- ===== TRUST BADGES ===== -->
+<section class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><i class="fa fa-truck-fast"></i><div><strong>Free Delivery</strong><span>On orders ₹499+</span></div></div>
+    <div class="trust-item"><i class="fa fa-shield-halved"></i><div><strong>Secure Payment</strong><span>100% Protected</span></div></div>
+    <div class="trust-item"><i class="fa fa-rotate-left"></i><div><strong>Easy Returns</strong><span>30-Day Policy</span></div></div>
+    <div class="trust-item"><i class="fa fa-headset"></i><div><strong>24/7 Support</strong><span>Always Here</span></div></div>
+    <div class="trust-item"><i class="fa fa-certificate"></i><div><strong>Genuine Products</strong><span>100% Original</span></div></div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section" id="categoriesSection">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Shop by <span class="accent">Category</span></h2>
+      <p class="section-sub">Find exactly what your child needs</p>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="filterProducts('school-bag')">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#667eea,#764ba2)">🎒</div>
+        <h4>School Bags</h4><span>42 Products</span>
+      </div>
+      <div class="cat-card" onclick="filterProducts('lunch-bag')">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#f093fb,#f5576c)">👜</div>
+        <h4>Lunch Bags</h4><span>28 Products</span>
+      </div>
+      <div class="cat-card" onclick="filterProducts('water-bottle')">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">🥤</div>
+        <h4>Water Bottles</h4><span>35 Products</span>
+      </div>
+      <div class="cat-card" onclick="filterProducts('lunch-box')">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">🍱</div>
+        <h4>Lunch Boxes</h4><span>31 Products</span>
+      </div>
+      <div class="cat-card" onclick="filterProducts('stationery')">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#fa709a,#fee140)">✏️</div>
+        <h4>Stationery</h4><span>60 Products</span>
+      </div>
+      <div class="cat-card" onclick="filterProducts('accessories')">
+        <div class="cat-icon" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">🌟</div>
+        <h4>Accessories</h4><span>19 Products</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEALS OF THE DAY ===== -->
+<section class="section deals-section" id="dealsSection">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">⚡ Deals of the <span class="accent">Day</span></h2>
+      <div class="countdown-wrap">
+        <span>Ends in:</span>
+        <div class="countdown">
+          <div class="cd-box"><span id="cd-h">08</span><small>HRS</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-box"><span id="cd-m">32</span><small>MIN</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-box"><span id="cd-s">45</span><small>SEC</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="deals-grid" id="dealsGrid"></div>
+  </div>
+</section>
+
+<!-- ===== BANNER STRIP ===== -->
+<section class="promo-strip">
+  <div class="promo-card" style="background:linear-gradient(135deg,#1a237e,#3949ab)">
+    <div class="promo-text">
+      <span class="promo-tag">Limited Offer</span>
+      <h3>Up to 40% OFF<br/>on School Bags</h3>
+      <button onclick="filterProducts('school-bag')" class="promo-btn">Shop Now →</button>
+    </div>
+    <div class="promo-emoji">🎒</div>
+  </div>
+  <div class="promo-card" style="background:linear-gradient(135deg,#00695c,#009688)">
+    <div class="promo-text">
+      <span class="promo-tag">New Arrivals</span>
+      <h3>Insulated Bottles<br/>Stay Cool All Day</h3>
+      <button onclick="filterProducts('water-bottle')" class="promo-btn">Explore →</button>
+    </div>
+    <div class="promo-emoji">🥤</div>
+  </div>
+  <div class="promo-card" style="background:linear-gradient(135deg,#e65100,#f57c00)">
+    <div class="promo-text">
+      <span class="promo-tag">Best Sellers</span>
+      <h3>Complete Stationery<br/>Kits for Students</h3>
+      <button onclick="filterProducts('stationery')" class="promo-btn">Buy Now →</button>
+    </div>
+    <div class="promo-emoji">✏️</div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS SECTION ===== -->
+<section class="section" id="productsSection">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="productsTitle">All <span class="accent">Products</span></h2>
+      <p class="section-sub" id="productsSubtitle">Explore our full collection of school essentials</p>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-chips">
+        <button class="chip active" onclick="filterProducts('all')" data-filter="all">All</button>
+        <button class="chip" onclick="filterProducts('school-bag')" data-filter="school-bag">🎒 Bags</button>
+        <button class="chip" onclick="filterProducts('lunch-bag')" data-filter="lunch-bag">👜 Lunch Bags</button>
+        <button class="chip" onclick="filterProducts('water-bottle')" data-filter="water-bottle">🥤 Bottles</button>
+        <button class="chip" onclick="filterProducts('lunch-box')" data-filter="lunch-box">🍱 Lunch Boxes</button>
+        <button class="chip" onclick="filterProducts('stationery')" data-filter="stationery">✏️ Stationery</button>
+        <button class="chip" onclick="filterProducts('accessories')" data-filter="accessories">🌟 Accessories</button>
+      </div>
+      <div class="sort-wrap">
+        <label>Sort by:</label>
+        <select id="sortSelect" onchange="sortProducts()">
+          <option value="default">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-bar">
+      <span id="resultsCount">Showing 24 products</span>
+      <div class="view-toggle">
+        <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')"><i class="fa fa-th"></i></button>
+        <button class="view-btn" id="listViewBtn" onclick="setView('list')"><i class="fa fa-list"></i></button>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="load-more-wrap">
+      <button class="load-more-btn" id="loadMoreBtn" onclick="loadMore()">Load More Products <i class="fa fa-refresh"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BRANDS ===== -->
+<section class="brands-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Top <span class="accent">Brands</span></h2>
+    </div>
+    <div class="brands-track">
+      <div class="brands-inner" id="brandsInner">
+        <span>Wildcraft</span><span>Skybags</span><span>American Tourister</span><span>Milton</span><span>Tupperware</span>
+        <span>Camelbak</span><span>Cello</span><span>Classmate</span><span>Doms</span><span>Staedtler</span>
+        <span>Wildcraft</span><span>Skybags</span><span>American Tourister</span><span>Milton</span><span>Tupperware</span>
+        <span>Camelbak</span><span>Cello</span><span>Classmate</span><span>Doms</span><span>Staedtler</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section reviews-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">What Parents <span class="accent">Say</span></h2>
+      <p class="section-sub">Trusted by 50,000+ families across India</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"My son absolutely loves his new school bag! Great quality, comfortable straps and the design is very trendy. Will definitely buy again."</p>
+        <div class="reviewer"><div class="reviewer-avatar">P</div><div><strong>Priya Sharma</strong><span>Mumbai</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"The insulated water bottle is amazing! Keeps water cold for 12 hours. My daughter stopped buying packaged drinks at school."</p>
+        <div class="reviewer"><div class="reviewer-avatar">R</div><div><strong>Rajesh Patel</strong><span>Ahmedabad</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p>"Ordered a complete stationery kit for my twins. Excellent packaging, arrived in 2 days. The pencil box is sturdy and well-made!"</p>
+        <div class="reviewer"><div class="reviewer-avatar">A</div><div><strong>Anita Reddy</strong><span>Hyderabad</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"The lunch box keeps food warm until lunch break. My kid doesn't complain about cold food anymore. Worth every rupee!"</p>
+        <div class="reviewer"><div class="reviewer-avatar">S</div><div><strong>Suresh Kumar</strong><span>Chennai</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="newsletter-text">
+      <h2>Get <span class="accent">10% OFF</span> Your First Order!</h2>
+      <p>Subscribe for exclusive deals, new arrivals & back-to-school tips</p>
+    </div>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address" id="newsletterEmail" />
+      <button onclick="subscribeNewsletter()">Subscribe <i class="fa fa-paper-plane"></i></button>
+    </div>
+    <div class="newsletter-success" id="newsletterSuccess" style="display:none">
+      <i class="fa fa-check-circle"></i> You're in! Check your inbox for the discount code 🎉
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCT MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="product-modal" id="productModal">
+  <button class="modal-close" id="modalClose"><i class="fa fa-xmark"></i></button>
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <span class="logo-icon"><i class="fa fa-graduation-cap"></i></span>
+        <span class="logo-text">School<span class="logo-accent">Mart</span></span>
+      </a>
+      <p>India's #1 destination for premium school essentials. Helping students learn, grow and thrive since 2018.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Help & Support</h4>
+      <ul>
+        <li><a href="#" onclick="openOrdersModal()">Track My Order</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#" onclick="filterProducts('school-bag')">School Bags</a></li>
+        <li><a href="#" onclick="filterProducts('lunch-bag')">Lunch Bags</a></li>
+        <li><a href="#" onclick="filterProducts('water-bottle')">Water Bottles</a></li>
+        <li><a href="#" onclick="filterProducts('lunch-box')">Lunch Boxes</a></li>
+        <li><a href="#" onclick="filterProducts('stationery')">Stationery</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+      <p><i class="fa fa-envelope"></i> hello@schoolmart.in</p>
+      <p><i class="fa fa-location-dot"></i> 42 Education Hub, Bangalore, KA 560001</p>
+      <div class="payment-icons">
+        <span>Razorpay</span><span>UPI</span><span>Visa</span><span>MC</span><span>NetBanking</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SchoolMart. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    <p>Made with ❤️ for students across India 🇮🇳</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa fa-arrow-up"></i>
+</button>
+
+<!-- Firebase SDK -->
+<script type="module" src="app.js"></script>
+</body>
+</html>
