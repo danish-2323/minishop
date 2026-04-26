@@ -18,14 +18,27 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // ── REPLACE THIS CONFIG WITH YOUR FIREBASE PROJECT DETAILS ──
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyDEMO-REPLACE-WITH-YOUR-KEY",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project-id",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abcdef"
+  apiKey: "AIzaSyCBprOI9G14MgzeQW9fSfV4w_5xGt2EYDM",
+  authDomain: "minishop-23.firebaseapp.com",
+  projectId: "minishop-23",
+  storageBucket: "minishop-23.firebasestorage.app",
+  messagingSenderId: "259546795520",
+  appId: "1:259546795520:web:e651cfaf876e184e4612e5",
+  measurementId: "G-41WTTHMNQD"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 // ─────────────────────────────────────────────────────────────
 
 let app, auth, db, googleProvider;
